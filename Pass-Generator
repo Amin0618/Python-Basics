@@ -1,0 +1,36 @@
+import random as rn
+
+l1=["!","@","#","$","%","^","&","*","(",")","-","_","=","+","/","?",":","<",">",".",]
+a1=rn.choice(l1)
+a2=rn.choice(l1)
+a3=rn.choice(l1)
+print("To generate a strong password , we need to know :")
+name=input("What is your name? ")
+c1=rn.choice(name)
+fname=input("What is your Fathers name? ")
+c2=rn.choice(fname)
+sname=input("What is the name of your first school? ")
+c3=rn.choice(sname)
+cname=input("What is the name of your city? ")
+c4=rn.choice(cname)
+bname=input("Who is your best friend? ")
+c5=rn.choice(bname)
+uy=int((input("Enter your birth year: ")))
+b1=rn.randint(0,10)
+
+from datetime import *
+x=datetime.now()
+y=x.year
+age=y-uy
+print("*** So you are",age,"Years old ***")
+
+p1=[a1,a2,a3,b1,b1,c1,c2,c3,c4,c5]
+p2=[name[0],fname[1],sname[0],cname[1],bname[0],a1,a2,a3,b1,b1]
+p3=[name[1],fname[0],sname[1],cname[0],bname[1],a1,a2,a3,b1,b1]
+rn.shuffle(p1)
+rn.shuffle(p2)
+rn.shuffle(p3)
+print("<<<< Here are suggested Passwords for you >>>>")
+print(*p1,sep="")
+print(*p2,sep="")
+print(*p3,sep="")
